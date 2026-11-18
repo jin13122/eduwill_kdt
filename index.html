@@ -1,640 +1,2397 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>에듀윌 RDB 활용 GEN-AI 풀스택 개발자 과정</title>
-  <meta name="description" content="에듀윌 국비교육원 성남센터 RDB 활용 GEN-AI 풀스택 개발자 6개월 실무 집중 교육 과정 안내 및 지원 랜딩 페이지입니다." />
-  
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  
-  <!-- Pretendard 웹폰트 -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>에듀윌 국비교육원 | GEN-AI RAG 문자(음성)데이터 응용SW 개발자</title>
+    <meta
+      name="description"
+      content="에듀윌 국비교육원 GEN-AI RAG 문자(음성)데이터 응용SW 개발자 국비지원 과정. 생성형 AI, RAG 검색, STT/TTS, 클라우드 모델 서빙, MLOps 960시간 실무 교육 및 취업 연계 안내."
+    />
+    <meta
+      name="keywords"
+      content="에듀윌 국비교육원, GEN-AI, RAG, 생성형 AI, 응용SW 개발자, 문자 데이터, 음성 데이터, STT, OCR, 클라우드, MLOps, 국비지원, KDT"
+    />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="theme-color" content="#ffd400" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 
-  <style>
-    body {
-      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
-      word-break: keep-all;
-      scroll-behavior: smooth;
-    }
-    .bg-eduwill { background-color: #fccc0c; }
-    .text-eduwill { color: #fccc0c; }
-    .border-eduwill { border-color: #fccc0c; }
-    
-    /* 둥둥 떠다니는 플로팅 버튼 애니메이션 */
-    @keyframes floatUpDown {
-      0%, 100% {
-        transform: translateY(0);
+    <!-- OpenGraph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:site_name" content="에듀윌 국비교육원" />
+    <meta
+      property="og:title"
+      content="에듀윌 국비교육원 | GEN-AI RAG 문자(음성)데이터 응용SW 개발자"
+    />
+    <meta
+      property="og:description"
+      content="생성형 AI + 클라우드 + 음성·문자 데이터 처리 역량을 한 번에 익히는 960시간 실무 중심 개발자 양성과정"
+    />
+    <meta
+      property="og:image"
+      content="https://postfiles.pstatic.net/MjAyNjExMThfMjU2/MDAxNzk0OTg5MDgwMjU5.8N_1vUtsssf0qwHFAHd3ia_-FJGu0E77AuYafesKitEg.XZuUTvFbqwsmEx7PtYiewMtrAwJxAb_4pD1M5FwCUaIg.PNG/%EC%97%90%EB%93%80%EC%9C%8C_%EA%B5%AD%EB%B9%84%EA%B5%90%EC%9C%A1%EC%9B%90_%EB%A1%9C%EA%B3%A0.png?type=w773"
+    />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="에듀윌 국비교육원 | GEN-AI RAG 문자(음성)데이터 응용SW 개발자"
+    />
+    <meta
+      name="twitter:description"
+      content="생성형 AI + 클라우드 + 음성·문자 데이터 처리 역량을 한 번에 익히는 960시간 실무 중심 개발자 양성과정"
+    />
+    <meta
+      name="twitter:image"
+      content="https://postfiles.pstatic.net/MjAyNjExMThfMjU2/MDAxNzk0OTg5MDgwMjU5.8N_1vUtsssf0qwHFAHd3ia_-FJGu0E77AuYafesKitEg.XZuUTvFbqwsmEx7PtYiewMtrAwJxAb_4pD1M5FwCUaIg.PNG/%EC%97%90%EB%93%80%EC%9C%8C_%EA%B5%AD%EB%B9%84%EA%B5%90%EC%9C%A1%EC%9B%90_%EB%A1%9C%EA%B3%A0.png?type=w773"
+    />
+
+    <!-- Dynamic Canonical & og:url for Mobile/Desktop Search Engines -->
+    <script>
+      (function () {
+        if (window.location && /^https?:/.test(window.location.protocol)) {
+          var url = window.location.origin + window.location.pathname;
+          var canonical = document.createElement('link');
+          canonical.rel = 'canonical';
+          canonical.href = url;
+          document.head.appendChild(canonical);
+
+          var ogUrl = document.createElement('meta');
+          ogUrl.setAttribute('property', 'og:url');
+          ogUrl.content = url;
+          document.head.appendChild(ogUrl);
+        }
+      })();
+    </script>
+
+    <!-- Schema.org Structured Data (Course + EducationalOrganization) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Course",
+        "name": "GEN-AI RAG 문자(음성)데이터 응용SW 개발자 과정",
+        "description": "생성형 AI + 클라우드 + 음성·문자 데이터 처리 역량을 한 번에 익히는 실무 중심 개발자 과정. RAG 검색 시스템 구축, STT/TTS, OCR, 클라우드 모델 서빙 및 MLOps까지 총 960시간 교육.",
+        "inLanguage": "ko",
+        "timeRequired": "PT960H",
+        "educationalLevel": "실무 중심 국비지원 양성과정",
+        "provider": {
+          "@type": "EducationalOrganization",
+          "name": "에듀윌 국비교육원",
+          "sameAs": "https://naver.me/5qLaGB0M"
+        },
+        "hasCourseInstance": {
+          "@type": "CourseInstance",
+          "courseMode": "onsite",
+          "courseWorkload": "PT960H"
+        }
       }
-      50% {
-        transform: translateY(-8px);
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"
+    />
+    <style>
+      :root {
+        --bg-canvas: #ffffff;
+        --bg-subtle: #f8f9fb;
+        --text-primary: #111827;
+        --text-secondary: #4b5563;
+        --text-muted: #6b7280;
+        --border-hairline: #e5e7eb;
+        --border-strong: #d1d5db;
+
+        /* Eduwill Yellow Accent */
+        --eduwill-yellow: #ffd400;
+        --eduwill-yellow-hover: #f2c600;
+        --eduwill-yellow-soft: #fffbeb;
+        --eduwill-yellow-border: #fde047;
+        --eduwill-amber-text: #9a6700;
+        --eduwill-ink: #111827;
+
+        --radius-sm: 8px;
+        --radius-md: 12px;
+        --radius-lg: 18px;
+        --shadow-card: 0 1px 2px rgba(17, 24, 39, 0.04);
+        --shadow-elevated: 0 14px 34px -12px rgba(17, 24, 39, 0.1);
+        --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
       }
-    }
-    .animate-float {
-      animation: floatUpDown 2.4s ease-in-out infinite;
-    }
 
-    /* 스크롤 방향에 따라 부드럽게 나타나고 사라지는 헤더 트랜지션 */
-    #main-header {
-      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
-    }
-    #main-header.header-hidden {
-      transform: translateY(-100%);
-      opacity: 0;
-      pointer-events: none;
-    }
-    #main-header.header-visible {
-      transform: translateY(0);
-      opacity: 1;
-    }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
 
-    /* 파트별 스크롤 리빌 애니메이션 효과 (스크롤 올리고 내릴 때마다 생동감 있게 반응) */
-    .reveal-section {
-      opacity: 0;
-      transform: translateY(32px) scale(0.98);
-      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-      will-change: opacity, transform;
-    }
-    .reveal-section.is-revealed {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-  </style>
-</head>
-<body class="bg-slate-50 text-slate-800 antialiased selection:bg-amber-300 selection:text-slate-900 overflow-x-hidden">
+      html {
+        scroll-behavior: smooth;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        -webkit-text-size-adjust: 100%;
+      }
 
-  <!-- 1. 상단 고정 스마트 헤더 (E 로고 삭제 & 스크롤 내리면 숨김, 올리면 나타남) -->
-  <header id="main-header" class="fixed top-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs header-visible">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
-      
-      <!-- 텍스트 브랜딩 -->
-      <a href="#" class="flex flex-col text-left group">
-        <span class="text-[11px] font-semibold text-slate-500 tracking-tight">
-          에듀윌 국비교육원 성남센터
+      body {
+        margin: 0;
+        background-color: var(--bg-canvas);
+        color: var(--text-primary);
+        font-family: 'Pretendard', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont,
+          'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+        font-size: 16px;
+        line-height: 1.65;
+        overflow-x: hidden;
+        word-break: keep-all;
+      }
+
+      .font-display {
+        font-family: 'Plus Jakarta Sans', 'Pretendard', sans-serif;
+      }
+
+      .tabular-nums {
+        font-variant-numeric: tabular-nums;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button {
+        font-family: inherit;
+        cursor: pointer;
+        border: none;
+        background: none;
+        padding: 0;
+        color: inherit;
+      }
+
+      a:focus-visible,
+      button:focus-visible {
+        outline: 2px solid var(--eduwill-ink);
+        outline-offset: 2px;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1160px;
+        margin-left: auto;
+        margin-right: auto;
+        padding-left: 24px;
+        padding-right: 24px;
+      }
+
+      /* Scroll Reveal */
+      [data-reveal] {
+        opacity: 0;
+        transform: translate3d(0, 20px, 0);
+        transition: opacity 560ms var(--ease-out), transform 560ms var(--ease-out);
+      }
+
+      [data-reveal].is-visible {
+        opacity: 1;
+        transform: none;
+      }
+
+      [data-reveal-delay='1'] {
+        transition-delay: 60ms;
+      }
+
+      [data-reveal-delay='2'] {
+        transition-delay: 120ms;
+      }
+
+      /* 1. Top Strip Banner */
+      .top-strip {
+        background-color: var(--eduwill-ink);
+        color: #ffffff;
+        font-size: 13px;
+        font-weight: 600;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .top-strip-inner {
+        min-height: 38px;
+        padding: 7px 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 6px 14px;
+        text-align: center;
+      }
+
+      .top-strip-highlight {
+        color: var(--eduwill-yellow);
+        font-weight: 800;
+      }
+
+      .top-strip-sep {
+        color: rgba(255, 255, 255, 0.28);
+      }
+
+      .top-strip-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        color: var(--eduwill-yellow);
+        font-weight: 800;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        white-space: nowrap;
+      }
+
+      .top-strip-link:hover {
+        color: #ffffff;
+      }
+
+      /* 2. Sticky Header (3-Zone Top Bar) */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background-color: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .header-inner {
+        height: 70px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
+      }
+
+      .brand-link {
+        display: inline-flex;
+        align-items: center;
+        flex-shrink: 0;
+        white-space: nowrap;
+      }
+
+      .brand-logo-img {
+        height: 44px;
+        width: auto;
+        display: block;
+        object-fit: contain;
+      }
+
+      .brand-fallback {
+        display: none;
+        font-size: 19px;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        color: var(--eduwill-ink);
+        align-items: center;
+        gap: 8px;
+      }
+
+      .brand-fallback-mark {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 24px;
+        border-radius: 6px;
+        background-color: var(--eduwill-yellow);
+        font-size: 14px;
+        font-weight: 800;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+      }
+
+      .nav-link {
+        font-size: 14.5px;
+        font-weight: 600;
+        color: var(--text-secondary);
+        white-space: nowrap;
+        flex-shrink: 0;
+        position: relative;
+        padding: 4px 0;
+        transition: color 180ms var(--ease-out);
+      }
+
+      .nav-link::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 2px;
+        background-color: var(--eduwill-yellow);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 180ms var(--ease-out);
+      }
+
+      .nav-link:hover {
+        color: var(--text-primary);
+      }
+
+      .nav-link:hover::after {
+        transform: scaleX(1);
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-shrink: 0;
+      }
+
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background-color: var(--eduwill-yellow);
+        color: var(--eduwill-ink);
+        font-size: 14px;
+        font-weight: 800;
+        padding: 10px 20px;
+        border-radius: var(--radius-sm);
+        white-space: nowrap;
+        flex-shrink: 0;
+        min-height: 44px;
+        box-shadow: 0 2px 6px rgba(255, 212, 0, 0.25);
+        transition: background-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+      }
+
+      .btn-primary:hover {
+        background-color: var(--eduwill-yellow-hover);
+        transform: translateY(-1px);
+      }
+
+      .btn-primary-lg {
+        padding: 14px 28px;
+        font-size: 15.5px;
+        min-height: 50px;
+        border-radius: 10px;
+      }
+
+      .btn-secondary-lg {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background-color: #ffffff;
+        color: var(--text-primary);
+        border: 1px solid var(--border-strong);
+        font-size: 15.5px;
+        font-weight: 700;
+        padding: 14px 26px;
+        border-radius: 10px;
+        white-space: nowrap;
+        flex-shrink: 0;
+        min-height: 50px;
+        transition: border-color 180ms var(--ease-out), background-color 180ms var(--ease-out),
+          transform 180ms var(--ease-out);
+      }
+
+      .btn-secondary-lg:hover {
+        border-color: var(--eduwill-ink);
+        background-color: var(--bg-subtle);
+        transform: translateY(-1px);
+      }
+
+      .mobile-menu-btn {
+        display: none;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border-hairline);
+        color: var(--text-primary);
+      }
+
+      .mobile-drawer {
+        display: none;
+        border-top: 1px solid var(--border-hairline);
+        background-color: #ffffff;
+        padding: 14px 20px 18px;
+      }
+
+      .mobile-drawer.is-open {
+        display: block;
+      }
+
+      .mobile-nav-list {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .mobile-nav-link {
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--text-primary);
+        padding: 12px 4px;
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        border-bottom: 1px solid var(--bg-subtle);
+      }
+
+      /* Shared Section Styles */
+      .section {
+        padding: 84px 0;
+        scroll-margin-top: 76px;
+      }
+
+      .section-subtle {
+        background-color: var(--bg-subtle);
+        border-top: 1px solid var(--border-hairline);
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .section-header-center {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-bottom: 44px;
+      }
+
+      .section-kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+        color: var(--eduwill-amber-text);
+        margin-bottom: 10px;
+      }
+
+      .kicker-bar {
+        width: 22px;
+        height: 3px;
+        background-color: var(--eduwill-yellow);
+        display: inline-block;
+      }
+
+      .section-title {
+        margin: 0;
+        font-size: clamp(1.6rem, 3vw, 2.35rem);
+        font-weight: 800;
+        line-height: 1.3;
+        letter-spacing: -0.025em;
+        color: var(--text-primary);
+        text-wrap: balance;
+      }
+
+      .section-subtitle {
+        margin: 12px auto 0;
+        font-size: 15.5px;
+        color: var(--text-secondary);
+        max-width: 600px;
+      }
+
+      .highlight-underline {
+        background: linear-gradient(transparent 58%, rgba(255, 212, 0, 0.7) 58%);
+        padding: 0 3px;
+      }
+
+      /* Section 1: Centered Hero */
+      .hero-section {
+        position: relative;
+        padding: 68px 0 72px;
+        background: radial-gradient(
+            circle at 50% 0%,
+            rgba(255, 212, 0, 0.13) 0%,
+            rgba(255, 212, 0, 0) 56%
+          ),
+          #ffffff;
+        border-bottom: 1px solid var(--border-hairline);
+        overflow: hidden;
+      }
+
+      .hero-grid-bg {
+        position: absolute;
+        inset: 0;
+        background-image: linear-gradient(to right, rgba(17, 24, 39, 0.028) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(17, 24, 39, 0.028) 1px, transparent 1px);
+        background-size: 48px 48px;
+        mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.75), transparent 95%);
+        -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.75), transparent 95%);
+        pointer-events: none;
+      }
+
+      .hero-center-wrap {
+        position: relative;
+        z-index: 1;
+        text-align: center;
+        max-width: 960px;
+        margin: 0 auto;
+      }
+
+      .hero-kicker-line {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        font-size: 13.5px;
+        font-weight: 700;
+        color: var(--eduwill-amber-text);
+        margin-bottom: 16px;
+      }
+
+      .hero-sep {
+        color: var(--border-strong);
+      }
+
+      .hero-title {
+        margin: 0;
+        font-family: 'Plus Jakarta Sans', 'Pretendard', sans-serif;
+        font-size: clamp(2rem, 4.4vw, 3.45rem);
+        font-weight: 800;
+        line-height: 1.2;
+        letter-spacing: -0.03em;
+        color: var(--text-primary);
+        text-wrap: balance;
+      }
+
+      .hero-title-accent {
+        display: inline-block;
+        background: linear-gradient(transparent 58%, var(--eduwill-yellow) 58%);
+        padding: 0 6px;
+      }
+
+      /* Strictly single-line subtitle as requested */
+      .hero-desc {
+        margin: 18px auto 0;
+        font-size: clamp(9.2px, 2.45vw, 17px);
+        font-weight: 500;
+        line-height: 1.5;
+        letter-spacing: -0.02em;
+        color: var(--text-secondary);
+        white-space: nowrap;
+        max-width: 100%;
+      }
+
+      .hero-ctas {
+        margin-top: 28px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+      }
+
+      /* Hero 4 Summary Cards */
+      .hero-cards-grid {
+        position: relative;
+        z-index: 1;
+        margin-top: 48px;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .hero-card {
+        background-color: #ffffff;
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-md);
+        padding: 22px 16px;
+        text-align: center;
+        box-shadow: var(--shadow-card);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .hero-card.is-accent {
+        border-color: var(--eduwill-yellow-border);
+        background-color: #fffef6;
+      }
+
+      .hero-card-kicker {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--eduwill-amber-text);
+        margin-bottom: 4px;
+      }
+
+      .hero-card-value {
+        font-family: 'Plus Jakarta Sans', 'Pretendard', sans-serif;
+        font-size: 19px;
+        font-weight: 800;
+        color: var(--text-primary);
+        letter-spacing: -0.02em;
+      }
+
+      .hero-card-sub {
+        margin-top: 4px;
+        font-size: 12.5px;
+        color: var(--text-muted);
+      }
+
+      /* Section 2: 3 Visions + Compact Dark Tech Stack Bar */
+      .vision-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      .vision-card {
+        background-color: #ffffff;
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-md);
+        padding: 28px 26px;
+        box-shadow: var(--shadow-card);
+      }
+
+      .vision-num {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 13px;
+        font-weight: 800;
+        color: var(--eduwill-ink);
+        background-color: var(--eduwill-yellow);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        margin-bottom: 16px;
+      }
+
+      .vision-title {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 800;
+        color: var(--text-primary);
+        letter-spacing: -0.015em;
+      }
+
+      .vision-desc {
+        margin: 8px 0 0;
+        font-size: 14.5px;
+        color: var(--text-secondary);
+        line-height: 1.6;
+      }
+
+      .target-career-grid {
+        margin-top: 20px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+        align-items: stretch;
+      }
+
+      .target-career-box {
+        background-color: #ffffff;
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-md);
+        padding: 28px 28px;
+        box-shadow: var(--shadow-card);
+        display: flex;
+        flex-direction: column;
+      }
+
+      .target-career-label {
+        margin: 0 0 16px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--border-hairline);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 20px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1.3;
+        color: var(--text-primary);
+      }
+
+      .target-career-label .kicker-bar {
+        width: 4px;
+        height: 18px;
+        border-radius: 2px;
+        background-color: var(--eduwill-yellow);
+        flex-shrink: 0;
+      }
+
+      .target-career-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .target-career-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        font-size: 14.5px;
+        font-weight: 500;
+        color: var(--text-secondary);
+        line-height: 1.6;
+      }
+
+      .target-career-bullet {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background-color: var(--eduwill-amber-text);
+        margin-top: 8px;
+        flex-shrink: 0;
+      }
+
+      /* Section 2.5: Core Tech Stack (4-card clean grid) */
+      .tech-stack-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      .tech-stack-card {
+        background-color: #f8fafc;
+        border: 1px solid var(--border-hairline);
+        border-radius: 16px;
+        padding: 28px 24px;
+        display: flex;
+        flex-direction: column;
+        text-align: left;
+      }
+
+      .tech-stack-card.is-highlight {
+        background-color: #fefce8;
+        border-color: var(--eduwill-yellow-border);
+      }
+
+      .tech-badge {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        font-family: 'Plus Jakarta Sans', 'Pretendard', sans-serif;
+        font-size: 13px;
+        font-weight: 800;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 18px;
+        flex-shrink: 0;
+      }
+
+      .tech-badge.is-fe {
+        background-color: #dbeafe;
+        color: #2563eb;
+      }
+
+      .tech-badge.is-be {
+        background-color: #d1fae5;
+        color: #059669;
+      }
+
+      .tech-badge.is-ai {
+        background-color: var(--eduwill-yellow);
+        color: var(--eduwill-ink);
+      }
+
+      .tech-badge.is-ops {
+        background-color: #f3e8ff;
+        color: #7c3aed;
+      }
+
+      .tech-card-title {
+        margin: 0;
+        font-family: 'Plus Jakarta Sans', 'Pretendard', sans-serif;
+        font-size: 18px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: var(--text-primary);
+      }
+
+      .tech-card-sub {
+        margin: 4px 0 18px;
+        font-size: 13.5px;
+        font-weight: 500;
+        color: var(--text-muted);
+      }
+
+      .tech-stack-card.is-highlight .tech-card-sub {
+        color: var(--eduwill-amber-text);
+        font-weight: 600;
+      }
+
+      .tech-card-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        font-size: 13.5px;
+        font-weight: 500;
+        color: #374151;
+        line-height: 1.5;
+      }
+
+      .tech-card-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      .tech-card-list li::before {
+        content: '•';
+        color: var(--text-muted);
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+
+      .tech-stack-card.is-highlight .tech-card-list li::before {
+        color: var(--eduwill-amber-text);
+      }
+
+      /* Section 3: 6-Stage Curriculum Accordion (STAGE 01 open by default) + Official Accordion (all collapsed) */
+      .stage-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Plus Jakarta Sans', 'Pretendard', sans-serif;
+        font-size: 11.5px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        padding: 4px 10px;
+        border-radius: 6px;
+        background-color: #f1f5f9;
+        color: var(--eduwill-ink);
+        flex-shrink: 0;
+      }
+
+      .module-card.is-open .stage-badge,
+      .module-card.is-highlight .stage-badge {
+        background-color: var(--eduwill-yellow);
+        color: var(--eduwill-ink);
+      }
+
+      .module-card.is-highlight {
+        background-color: #fefce8;
+        border-color: var(--eduwill-yellow-border);
+      }
+
+      .stage-list {
+        list-style: none;
+        margin: 18px 0 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+        font-size: 14.5px;
+        font-weight: 500;
+        line-height: 1.6;
+        color: var(--text-secondary);
+      }
+
+      .stage-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 9px;
+      }
+
+      .stage-list li::before {
+        content: '•';
+        color: var(--eduwill-amber-text);
+        font-weight: 800;
+        flex-shrink: 0;
+      }
+
+      .curriculum-official-head {
+        max-width: 920px;
+        margin: 72px auto 18px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+      }
+
+      .curriculum-official-title {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: var(--text-primary);
+      }
+
+      .curriculum-list {
+        max-width: 920px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .curriculum-list.stage-accordion-list {
+        margin-bottom: 0;
+      }
+
+      .module-card {
+        background-color: #ffffff;
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        transition: border-color 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+      }
+
+      .module-card.is-open {
+        border-color: var(--eduwill-ink);
+        box-shadow: var(--shadow-elevated);
+      }
+
+      .module-trigger {
+        width: 100%;
+        padding: 20px 24px;
+        min-height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        text-align: left;
+      }
+
+      .module-trigger:hover {
+        background-color: var(--bg-subtle);
+      }
+
+      .module-title-wrap {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .module-num {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background-color: var(--bg-subtle);
+        border: 1px solid var(--border-strong);
+        font-size: 12.5px;
+        font-weight: 800;
+        color: var(--text-secondary);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .module-card.is-open .module-num {
+        background-color: var(--eduwill-yellow);
+        border-color: var(--eduwill-yellow);
+        color: var(--eduwill-ink);
+      }
+
+      .module-title {
+        font-size: 17px;
+        font-weight: 800;
+        color: var(--text-primary);
+      }
+
+      .module-hours {
+        font-family: 'Plus Jakarta Sans', 'Pretendard', sans-serif;
+        font-size: 13px;
+        font-weight: 800;
+        color: var(--eduwill-amber-text);
+      }
+
+      .module-chevron {
+        width: 18px;
+        height: 18px;
+        color: var(--text-muted);
+        flex-shrink: 0;
+        transition: transform 200ms var(--ease-out);
+      }
+
+      .module-card.is-open .module-chevron {
+        transform: rotate(180deg);
+        color: var(--text-primary);
+      }
+
+      .module-body {
+        display: none;
+        padding: 0 24px 24px;
+        border-top: 1px solid var(--border-hairline);
+      }
+
+      .module-card.is-open .module-body {
+        display: block;
+      }
+
+      /* Official Table inside Curriculum Accordion */
+      .curriculum-table-wrap {
+        margin-top: 16px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .curriculum-table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+        font-size: 14.5px;
+      }
+
+      .curriculum-table th {
+        padding: 12px 14px;
+        background-color: var(--bg-subtle);
+        border-bottom: 1px solid var(--border-hairline);
+        font-size: 12.5px;
+        font-weight: 800;
+        color: var(--text-secondary);
+        white-space: nowrap;
+      }
+
+      .curriculum-table td {
+        padding: 14px;
+        border-bottom: 1px solid var(--bg-subtle);
+        vertical-align: top;
+      }
+
+      .curriculum-table tr:last-child td {
+        border-bottom: none;
+      }
+
+      .curriculum-cat {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--eduwill-amber-text);
+        white-space: nowrap;
+      }
+
+      .curriculum-subj-name {
+        font-size: 15px;
+        font-weight: 800;
+        color: var(--text-primary);
+      }
+
+      .curriculum-subj-desc {
+        margin-top: 4px;
+        font-size: 13.5px;
+        line-height: 1.55;
+        color: var(--text-secondary);
+      }
+
+      .curriculum-num-cell {
+        text-align: right;
+        font-weight: 700;
+        color: var(--text-primary);
+        white-space: nowrap;
+      }
+
+      .curriculum-num-muted {
+        color: var(--text-muted);
+        font-weight: 500;
+      }
+
+      .curriculum-subtotal-row td {
+        background-color: var(--eduwill-yellow-soft);
+        border-top: 1px solid var(--eduwill-yellow-border);
+        font-weight: 800;
+        color: var(--text-primary);
+        padding: 12px 14px;
+      }
+
+      /* Section 4: Student Reviews (3 concise cards) */
+      .reviews-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      .review-card {
+        background-color: #ffffff;
+        border: 1px solid var(--border-hairline);
+        border-top: 3px solid var(--eduwill-yellow);
+        border-radius: var(--radius-lg);
+        padding: 26px;
+        box-shadow: var(--shadow-card);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .review-seq {
+        font-size: 12px;
+        font-weight: 800;
+        color: var(--eduwill-amber-text);
+        margin-bottom: 10px;
+      }
+
+      .review-headline {
+        margin: 0 0 10px;
+        font-size: 17px;
+        font-weight: 800;
+        line-height: 1.4;
+        color: var(--text-primary);
+      }
+
+      .review-quote {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.65;
+        color: var(--text-secondary);
+      }
+
+      .review-author {
+        margin-top: 18px;
+        padding-top: 14px;
+        border-top: 1px solid var(--border-hairline);
+        font-size: 14px;
+        font-weight: 800;
+        color: var(--text-primary);
+      }
+
+      .review-author span {
+        font-weight: 500;
+        font-size: 13px;
+        color: var(--text-muted);
+      }
+
+      /* Section 5: Career Process (5 centered cards + yellow final card) + Yellow CTA */
+      .process-grid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .process-card {
+        background-color: #ffffff;
+        border: 1px solid var(--border-hairline);
+        border-radius: 16px;
+        padding: 34px 16px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        box-shadow: var(--shadow-card);
+      }
+
+      .process-card.is-final {
+        background-color: var(--eduwill-yellow);
+        border-color: var(--eduwill-yellow);
+      }
+
+      .process-circle {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background-color: #f1f5f9;
+        color: var(--eduwill-ink);
+        font-family: 'Plus Jakarta Sans', 'Pretendard', sans-serif;
+        font-size: 14.5px;
+        font-weight: 800;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 16px;
+      }
+
+      .process-card.is-final .process-circle {
+        background-color: var(--eduwill-ink);
+        color: var(--eduwill-yellow);
+      }
+
+      .process-title {
+        margin: 0;
+        font-size: 15.5px;
+        font-weight: 800;
+        line-height: 1.45;
+        color: var(--text-primary);
+      }
+
+      .cta-section {
+        padding: 64px 0;
+        background-color: #ffffff;
+      }
+
+      .cta-box {
+        background-color: var(--eduwill-yellow);
+        border-radius: var(--radius-lg);
+        padding: 44px 40px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 28px;
+      }
+
+      .cta-title {
+        margin: 0;
+        font-size: clamp(1.45rem, 2.8vw, 2.05rem);
+        font-weight: 800;
+        line-height: 1.3;
+        letter-spacing: -0.025em;
+        color: var(--eduwill-ink);
+      }
+
+      .cta-desc {
+        margin: 8px 0 0;
+        font-size: 15px;
+        color: rgba(17, 24, 39, 0.84);
+      }
+
+      .btn-dark-cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background-color: var(--eduwill-ink);
+        color: #ffffff;
+        font-size: 15.5px;
+        font-weight: 700;
+        padding: 15px 30px;
+        border-radius: var(--radius-sm);
+        white-space: nowrap;
+        flex-shrink: 0;
+        min-height: 52px;
+        transition: transform 180ms var(--ease-out), background-color 180ms var(--ease-out);
+      }
+
+      .btn-dark-cta:hover {
+        background-color: #27272a;
+        transform: translateY(-2px);
+      }
+
+      /* Footer */
+      .site-footer {
+        background-color: #ffffff;
+        border-top: 1px solid var(--border-hairline);
+        padding: 44px 0 calc(110px + env(safe-area-inset-bottom, 0px));
+      }
+
+      .footer-logo-img {
+        height: 42px;
+        width: auto;
+        display: block;
+        object-fit: contain;
+        margin-bottom: 14px;
+      }
+
+      .footer-info {
+        font-size: 13px;
+        line-height: 1.85;
+        color: var(--text-muted);
+      }
+
+      .footer-info-centers {
+        margin-bottom: 8px;
+        color: var(--text-secondary);
+      }
+
+      /* Bottom Fixed Floating CTA Bar */
+      .floating-cta-bar {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 45;
+        background-color: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-top: 1px solid var(--border-hairline);
+        box-shadow: 0 -8px 24px rgba(17, 24, 39, 0.08);
+        padding: 10px 0 calc(10px + env(safe-area-inset-bottom, 0px));
+      }
+
+      .floating-cta-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .floating-cta-title {
+        font-size: 14px;
+        font-weight: 800;
+        color: var(--text-primary);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .floating-cta-meta {
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+
+      .floating-cta-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background-color: var(--eduwill-yellow);
+        color: var(--eduwill-ink);
+        font-size: 14.5px;
+        font-weight: 800;
+        padding: 10px 24px;
+        border-radius: 10px;
+        min-height: 44px;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+      }
+
+      .floating-cta-btn:hover {
+        background-color: var(--eduwill-yellow-hover);
+        transform: translateY(-1px);
+      }
+
+      @media (hover: hover) {
+        .hero-card,
+        .vision-card,
+        .target-career-box,
+        .tech-stack-card,
+        .review-card,
+        .process-card,
+        .module-card {
+          transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out),
+            border-color 200ms var(--ease-out), background-color 200ms var(--ease-out),
+            opacity 560ms var(--ease-out);
+        }
+        .hero-card:hover,
+        .vision-card:hover,
+        .target-career-box:hover,
+        .tech-stack-card:hover,
+        .review-card:hover,
+        .process-card:hover {
+          transform: translate3d(0, -4px, 0);
+          box-shadow: 0 16px 36px -12px rgba(17, 24, 39, 0.14),
+            0 0 0 1px rgba(17, 24, 39, 0.15);
+          border-color: var(--eduwill-ink);
+          background-color: #fffef7;
+        }
+        .tech-stack-card.is-highlight:hover {
+          background-color: #fef9c3;
+          border-color: var(--eduwill-ink);
+        }
+        .process-card.is-final:hover {
+          background-color: var(--eduwill-yellow-hover);
+          border-color: var(--eduwill-ink);
+          box-shadow: 0 16px 36px -12px rgba(17, 24, 39, 0.2),
+            0 0 0 1px rgba(17, 24, 39, 0.18);
+        }
+        .module-card:hover {
+          border-color: var(--eduwill-ink);
+          box-shadow: 0 10px 26px -12px rgba(17, 24, 39, 0.12);
+        }
+      }
+
+      @media (max-width: 1024px) {
+        .hero-cards-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .vision-grid,
+        .reviews-grid {
+          grid-template-columns: 1fr;
+        }
+        .tech-stack-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .process-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .process-card.is-final {
+          grid-column: span 2;
+        }
+        .target-career-grid {
+          grid-template-columns: 1fr;
+          gap: 16px;
+        }
+        .cta-box {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .container {
+          padding-left: 14px;
+          padding-right: 14px;
+        }
+        .top-strip-hide-mobile {
+          display: none;
+        }
+        .header-inner {
+          height: 56px;
+        }
+        .brand-logo-img {
+          height: 34px;
+        }
+        .nav-links,
+        .header-actions .btn-primary {
+          display: none;
+        }
+        .mobile-menu-btn {
+          display: inline-flex;
+        }
+        .section {
+          padding: 56px 0;
+          scroll-margin-top: 60px;
+        }
+        .hero-section {
+          padding: 36px 0 44px;
+        }
+        .hero-ctas {
+          flex-direction: column;
+        }
+        .hero-ctas a {
+          width: 100%;
+        }
+        .hero-cards-grid {
+          gap: 10px;
+          margin-top: 30px;
+        }
+        .hero-card {
+          padding: 16px 12px;
+        }
+        .hero-card-value {
+          font-size: 16px;
+        }
+        .tech-stack-grid {
+          grid-template-columns: 1fr;
+        }
+        .process-grid {
+          grid-template-columns: 1fr;
+        }
+        .process-card.is-final {
+          grid-column: auto;
+        }
+        .module-trigger {
+          padding: 16px;
+        }
+        .module-title {
+          font-size: 15.5px;
+        }
+        .module-body {
+          padding: 0 14px 18px;
+        }
+        .curriculum-table th,
+        .curriculum-table td {
+          padding: 11px 8px;
+          font-size: 13px;
+        }
+        .curriculum-subj-name {
+          font-size: 13.5px;
+        }
+        .curriculum-subj-desc {
+          font-size: 12.5px;
+        }
+        .cta-box {
+          padding: 28px 20px;
+        }
+        .btn-dark-cta {
+          width: 100%;
+        }
+        .floating-cta-info {
+          display: none;
+        }
+        .floating-cta-btn {
+          width: 100%;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        [data-reveal] {
+          opacity: 1 !important;
+          transform: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 1. Top Strip Banner -->
+    <div class="top-strip">
+      <div class="container top-strip-inner">
+        <span>
+          <strong class="top-strip-highlight">26. 12. 28(월) 개강</strong>
+          <span class="top-strip-sep" aria-hidden="true"> · </span>
+          <span>GEN-AI RAG 문자(음성)데이터 응용SW 개발자</span>
+          <span class="top-strip-hide-mobile">
+            <span class="top-strip-sep" aria-hidden="true"> · </span>
+            <span class="tabular-nums">총 960시간 국비지원</span>
+          </span>
         </span>
-        <span class="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight group-hover:text-amber-600 transition-colors">
-          RDB × GEN-AI 풀스택
-        </span>
-      </a>
-
-      <!-- 데스크톱 메뉴 링크 -->
-      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
-        <a href="#overview" class="hover:text-slate-950 transition-colors">과정개요</a>
-        <a href="#tech" class="hover:text-slate-950 transition-colors">기술스택</a>
-        <a href="#goals" class="hover:text-slate-950 transition-colors">훈련목표</a>
-        <a href="#curriculum" class="hover:text-slate-950 transition-colors">커리큘럼</a>
-        <a href="#process" class="hover:text-slate-950 transition-colors">취업지원</a>
-      </nav>
-
-      <!-- 오른쪽 위에 헤드라인 상담신청 버튼 (새창) -->
-      <a
-        href="https://naver.me/5qLaGB0M"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="inline-flex items-center gap-1.5 px-4 py-2 sm:px-5 sm:py-2.5 rounded-full font-bold text-xs sm:text-sm bg-slate-900 text-white hover:bg-slate-800 shadow-sm hover:shadow transition-all transform hover:-translate-y-0.5 active:translate-y-0"
-      >
-        <span>상담신청</span>
-        <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-        </svg>
-      </a>
-    </div>
-  </header>
-
-  <!-- 2. HERO SECTION -->
-  <section class="relative pt-32 pb-24 md:pt-44 md:pb-36 overflow-hidden bg-gradient-to-b from-[#fccc0c]/25 via-[#fccc0c]/10 to-transparent">
-    <div class="reveal-section max-w-5xl mx-auto px-4 sm:px-6 text-center relative z-10">
-      
-      <span class="inline-flex items-center gap-2 py-1.5 px-4 rounded-full bg-slate-900 text-amber-300 text-xs sm:text-sm font-bold mb-6 tracking-wide shadow-sm">
-        ✨ K-디지털 트레이닝 (K-DT) 국비지원
-      </span>
-      
-      <h1 class="text-3xl sm:text-5xl md:text-6xl font-black text-slate-900 leading-[1.2] mb-6">
-        RDB 활용 <span class="relative inline-block text-slate-950 underline decoration-eduwill decoration-wavy decoration-2">GEN-AI</span><br/>
-        풀스택 개발자 과정
-      </h1>
-
-      <p class="text-base sm:text-xl text-slate-700 max-w-2xl mx-auto font-medium leading-relaxed mb-8">
-        관계형 데이터베이스(RDB)부터 최신 생성형 AI 파이프라인까지!<br class="hidden sm:block"/>
-        기업 실무에 즉시 투입 가능한 <span class="font-bold text-slate-900">6개월 집중 취업 교육 과정</span>
-      </p>
-
-      <!-- 혜택 목록 -->
-      <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-4 text-xs sm:text-sm font-semibold text-slate-700">
-        <span class="flex items-center gap-1.5 bg-white/80 backdrop-blur-sm px-4 py-2 rounded-xl border border-slate-200/80 shadow-xs">
-          💰 매월 훈련장려금 지급
-        </span>
-        <span class="flex items-center gap-1.5 bg-white/80 backdrop-blur-sm px-4 py-2 rounded-xl border border-slate-200/80 shadow-xs">
-          💼 1:1 맞춤형 취업 컨설팅
-        </span>
-        <span class="flex items-center gap-1.5 bg-white/80 backdrop-blur-sm px-4 py-2 rounded-xl border border-slate-200/80 shadow-xs">
-          🎯 정원 20명 소수정예 집중 케어
-        </span>
+        <a
+          href="https://naver.me/5qLaGB0M"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="top-strip-link"
+        >
+          과정지원하기 →
+        </a>
       </div>
     </div>
-  </section>
 
-  <!-- 3. INFO BOX (모집 요강 및 일정 안내: 개강일 12월 14일(월) + 과정 지원하기 버튼) -->
-  <section id="overview" class="max-w-4xl mx-auto px-4 sm:px-6 -mt-12 sm:-mt-16 relative z-20">
-    <div class="reveal-section bg-white rounded-3xl shadow-xl shadow-slate-200/80 border border-slate-200/90 overflow-hidden">
-      
-      <!-- 상단 타이틀 바 -->
-      <div class="bg-slate-900 text-white px-6 sm:px-8 py-5 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-2.5">
-          <span class="text-xl">📅</span>
-          <h2 class="text-base sm:text-lg font-extrabold tracking-tight">모집 요강 및 일정 안내</h2>
-        </div>
-        <span class="text-xs font-bold px-3 py-1 rounded-full bg-eduwill text-slate-950">
-          선착순 20명 마감
-        </span>
-      </div>
+    <!-- 2. Sticky Header (3-Zone Top Bar) -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand-link" aria-label="에듀윌 국비교육원 홈">
+          <img
+            src="https://postfiles.pstatic.net/MjAyNjExMThfMjU2/MDAxNzk0OTg5MDgwMjU5.8N_1vUtsssf0qwHFAHd3ia_-FJGu0E77AuYafesKitEg.XZuUTvFbqwsmEx7PtYiewMtrAwJxAb_4pD1M5FwCUaIg.PNG/%EC%97%90%EB%93%80%EC%9C%8C_%EA%B5%AD%EB%B9%84%EA%B5%90%EC%9C%A1%EC%9B%90_%EB%A1%9C%EA%B3%A0.png?type=w773"
+            alt="에듀윌 국비교육원 로고"
+            width="176"
+            height="44"
+            class="brand-logo-img"
+            referrerpolicy="no-referrer"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
+          />
+          <span class="brand-fallback">
+            <span class="brand-fallback-mark">E</span>
+            에듀윌 국비교육원
+          </span>
+        </a>
 
-      <div class="p-6 sm:p-8">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
-          
-          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70">
-            <span class="text-xs font-bold text-slate-500 block mb-1">교육과정</span>
-            <span class="text-sm font-extrabold text-slate-900 block leading-snug">
-              RDB 활용 GEN-AI 풀스택 개발자
-            </span>
-          </div>
+        <nav class="nav-links" aria-label="주요 메뉴">
+          <a href="#vision" class="nav-link">핵심비전</a>
+          <a href="#tech-stack" class="nav-link">기술스택</a>
+          <a href="#curriculum" class="nav-link">커리큘럼</a>
+          <a href="#reviews" class="nav-link">수강후기</a>
+          <a href="#career" class="nav-link">취업연계</a>
+        </nav>
 
-          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70">
-            <span class="text-xs font-bold text-slate-500 block mb-1">교육장소</span>
-            <span class="text-sm font-bold text-slate-900 block">
-              에듀윌 국비교육원 성남센터
-            </span>
-          </div>
-
-          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70">
-            <span class="text-xs font-bold text-slate-500 block mb-1">교육기간</span>
-            <span class="text-sm font-extrabold text-blue-600 block">
-              6개월 (총 960시간)
-            </span>
-          </div>
-
-          <!-- 개강일 (12월 14일(월) 강조 카드) -->
-          <div class="p-4 rounded-2xl bg-amber-50/80 border-2 border-amber-300 sm:col-span-2 lg:col-span-1 shadow-xs">
-            <div class="flex items-center justify-between mb-1">
-              <span class="text-xs font-black text-amber-900">개강일</span>
-              <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-red-500 text-white">접수중</span>
-            </div>
-            <span class="text-lg font-black text-red-600 block">
-              12월 14일(월)
-            </span>
-          </div>
-
-          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70">
-            <span class="text-xs font-bold text-slate-500 block mb-1">수업구성</span>
-            <span class="text-sm font-bold text-slate-900 block">
-              월~금 주 5회 (09:00 ~ 18:00)
-            </span>
-          </div>
-
-          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70">
-            <span class="text-xs font-bold text-slate-500 block mb-1">모집정원</span>
-            <span class="text-sm font-bold text-slate-900 block">
-              20명 소수정예 집중 케어
-            </span>
-          </div>
-
-        </div>
-
-        <!-- 개강일 아래 가로형 과정 지원하기 버튼 -->
-        <div class="pt-2">
+        <div class="header-actions">
           <a
             href="https://naver.me/5qLaGB0M"
             target="_blank"
             rel="noopener noreferrer"
-            class="w-full group relative overflow-hidden flex items-center justify-center gap-2.5 bg-eduwill hover:bg-amber-400 text-slate-950 font-black text-base sm:text-lg py-4 px-6 rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0 border border-yellow-300"
+            class="btn-primary"
           >
-            <span>과정 지원하기</span>
-            <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-            </svg>
+            과정지원하기
           </a>
-          <p class="text-center text-xs text-slate-500 mt-2.5 font-medium">
-            * 지원서 접수 시 전문 취업 상담사가 1:1로 국비지원 자격 조회를 도와드립니다.
-          </p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. CLASS INFORMATION -->
-  <section class="py-20 max-w-5xl mx-auto px-4 sm:px-6">
-    <div class="reveal-section">
-      <div class="text-center mb-14">
-        <span class="text-xs font-bold uppercase tracking-widest text-amber-600 block mb-2">Class Overview</span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-          기업 실무 기반 AI·데이터 역량을 한 번에 완성!
-        </h2>
-        <p class="text-slate-600 mt-2 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
-          단순한 문법 암기가 아닌 실무 프로젝트를 통해 실제 서비스 가능한 수준의 포트폴리오를 완성합니다.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-xs hover:border-amber-400 transition-all">
-          <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center mb-4 text-xl font-bold">
-            💼
-          </div>
-          <h3 class="text-lg font-bold text-slate-900 mb-2">진출 가능 취업 분야</h3>
-          <p class="text-slate-600 text-sm leading-relaxed mb-4">
-            최신 생성형 AI 응용 능력과 탄탄한 풀스택 웹 개발 역량을 겸비한 핵심 개발 인재로 도약합니다.
-          </p>
-          <div class="flex flex-wrap gap-2 text-xs font-semibold text-slate-700">
-            <span class="bg-slate-100 px-3 py-1.5 rounded-lg">AI 서비스 개발자</span>
-            <span class="bg-slate-100 px-3 py-1.5 rounded-lg">데이터 기반 백엔드 개발자</span>
-            <span class="bg-slate-100 px-3 py-1.5 rounded-lg">React 프론트엔드 개발자</span>
-            <span class="bg-slate-100 px-3 py-1.5 rounded-lg">데이터 엔지니어 / 분석가</span>
-          </div>
-        </div>
-
-        <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-xs hover:border-amber-400 transition-all">
-          <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center mb-4 text-xl font-bold">
-            🏆
-          </div>
-          <h3 class="text-lg font-bold text-slate-900 mb-2">과정 연계 우대 자격증</h3>
-          <p class="text-slate-600 text-sm leading-relaxed mb-4">
-            실무 커리큘럼을 자연스럽게 학습하며 주요 공인 IT 및 데이터 자격증 취득까지 체계적으로 준비합니다.
-          </p>
-          <div class="flex flex-wrap gap-2 text-xs font-semibold text-slate-700">
-            <span class="bg-slate-100 px-3 py-1.5 rounded-lg">정보처리기사 / 산업기사</span>
-            <span class="bg-slate-100 px-3 py-1.5 rounded-lg">SQLD (SQL 개발자)</span>
-            <span class="bg-slate-100 px-3 py-1.5 rounded-lg">ADsP (데이터분석 준전문가)</span>
-            <span class="bg-slate-100 px-3 py-1.5 rounded-lg">빅데이터 분석기사</span>
-          </div>
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            id="mobileMenuToggle"
+            aria-label="메뉴 열기"
+            aria-expanded="false"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="4" y1="7" x2="20" y2="7" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="17" x2="20" y2="17" />
+            </svg>
+          </button>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- 5. TECH STACK -->
-  <section id="tech" class="py-20 bg-white border-y border-slate-200/80">
-    <div class="reveal-section max-w-5xl mx-auto px-4 sm:px-6">
-      <div class="text-center mb-14">
-        <span class="text-xs font-bold uppercase tracking-widest text-amber-600 block mb-2">Core Tech Stack</span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-          실무에 즉시 적용 가능한 핵심 기술 스택
-        </h2>
-        <p class="text-slate-600 mt-2 text-sm sm:text-base max-w-xl mx-auto">
-          프론트엔드부터 백엔드, RDB, 최신 생성형 AI RAG 파이프라인까지 유기적으로 체득합니다.
-        </p>
+      <div class="mobile-drawer" id="mobileDrawer">
+        <nav class="mobile-nav-list" aria-label="모바일 메뉴">
+          <a href="#vision" class="mobile-nav-link">핵심비전</a>
+          <a href="#tech-stack" class="mobile-nav-link">기술스택</a>
+          <a href="#curriculum" class="mobile-nav-link">커리큘럼</a>
+          <a href="#reviews" class="mobile-nav-link">수강후기</a>
+          <a href="#career" class="mobile-nav-link">취업연계</a>
+          <a
+            href="https://naver.me/5qLaGB0M"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary"
+            style="width: 100%; margin-top: 8px;"
+          >
+            과정지원하기
+          </a>
+        </nav>
       </div>
+    </header>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <div class="bg-slate-50/80 rounded-2xl p-6 border border-slate-200/70 hover:shadow-md transition-all">
-          <div class="w-8 h-8 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-xs mb-4">
-            FE
+    <main id="top">
+      <!-- 1. Hero Section -->
+      <section class="hero-section">
+        <div class="hero-grid-bg" aria-hidden="true"></div>
+        <div class="container">
+          <div class="hero-center-wrap">
+            <h1 class="hero-title">
+              GEN-AI RAG<br />
+              <span class="hero-title-accent">문자(음성)데이터 응용SW 개발자</span>
+            </h1>
+
+            <p class="hero-desc">
+              생성형 AI + 클라우드 + 음성·문자 데이터 처리 역량을 한 번에 익히는 실무 중심 개발자 과정
+            </p>
+
+            <div class="hero-ctas">
+              <a
+                href="https://naver.me/5qLaGB0M"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-primary btn-primary-lg"
+              >
+                과정지원하기 →
+              </a>
+              <a href="#curriculum" class="btn-secondary-lg">커리큘럼 보기</a>
+            </div>
           </div>
-          <h4 class="font-extrabold text-slate-900 text-base mb-1">Frontend</h4>
-          <p class="text-xs text-slate-500 mb-4">현대적인 웹 인터페이스</p>
-          <ul class="text-xs text-slate-700 space-y-2 font-medium">
-            <li>• HTML5 / CSS3 / Modern JS</li>
-            <li>• React 기반 Single Page App</li>
-            <li>• Axios 비동기 데이터 통신</li>
-          </ul>
-        </div>
 
-        <div class="bg-slate-50/80 rounded-2xl p-6 border border-slate-200/70 hover:shadow-md transition-all">
-          <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-xs mb-4">
-            BE
+          <div class="hero-cards-grid">
+            <div class="hero-card is-accent">
+              <div class="hero-card-kicker">개강일</div>
+              <div class="hero-card-value tabular-nums">26. 12. 28(월)</div>
+            </div>
+
+            <div class="hero-card">
+              <div class="hero-card-kicker">교육비용</div>
+              <div class="hero-card-value tabular-nums">9,113,280원</div>
+              <div class="hero-card-sub">(국비지원)</div>
+            </div>
+
+            <div class="hero-card is-accent">
+              <div class="hero-card-kicker">교육시간</div>
+              <div class="hero-card-value tabular-nums">총 960시간</div>
+              <div class="hero-card-sub">정규 614H · 프로젝트 320H · 재량 26H</div>
+            </div>
+
+            <div class="hero-card">
+              <div class="hero-card-kicker">취업분야</div>
+              <div class="hero-card-value">AI 응용 SW 개발</div>
+              <div class="hero-card-sub">음성인식·챗봇·디지털 헬스케어</div>
+            </div>
           </div>
-          <h4 class="font-extrabold text-slate-900 text-base mb-1">Backend & RDB</h4>
-          <p class="text-xs text-slate-500 mb-4">견고한 서버 및 데이터 설계</p>
-          <ul class="text-xs text-slate-700 space-y-2 font-medium">
-            <li>• Python & Flask REST API</li>
-            <li>• Node.js / Express 서버</li>
-            <li>• MySQL 관계형 데이터베이스</li>
-          </ul>
         </div>
+      </section>
 
-        <div class="bg-amber-50/70 rounded-2xl p-6 border border-amber-200 hover:shadow-md transition-all">
-          <div class="w-8 h-8 rounded-lg bg-eduwill text-slate-950 flex items-center justify-center font-bold text-xs mb-4">
-            AI
-          </div>
-          <h4 class="font-extrabold text-slate-900 text-base mb-1">GEN-AI & Data</h4>
-          <p class="text-xs text-amber-800 font-semibold mb-4">생성형 AI 실무 응용</p>
-          <ul class="text-xs text-slate-800 space-y-2 font-medium">
-            <li>• OpenAI ChatGPT API 연동</li>
-            <li>• LangChain & LlamaIndex RAG</li>
-            <li>• Pinecone 벡터 검색 데이터베이스</li>
-          </ul>
-        </div>
-
-        <div class="bg-slate-50/80 rounded-2xl p-6 border border-slate-200/70 hover:shadow-md transition-all">
-          <div class="w-8 h-8 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center font-bold text-xs mb-4">
-            OPS
-          </div>
-          <h4 class="font-extrabold text-slate-900 text-base mb-1">DevOps & Tools</h4>
-          <p class="text-xs text-slate-500 mb-4">현업 협업 및 배포 환경</p>
-          <ul class="text-xs text-slate-700 space-y-2 font-medium">
-            <li>• Git / GitHub 형상관리</li>
-            <li>• 클라우드 서버 배포 실습</li>
-            <li>• VS Code 가상 개발환경</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. TRAINING GOALS (과정 훈련목표) -->
-  <section id="goals" class="py-20 max-w-5xl mx-auto px-4 sm:px-6">
-    <div class="reveal-section">
-      <div class="text-center mb-14">
-        <span class="text-xs font-bold uppercase tracking-widest text-amber-600 block mb-2">Training Goals</span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">과정 훈련목표</h2>
-        <p class="text-slate-600 mt-2 text-sm sm:text-base">기초부터 실무까지, 6개월 완주 후 도달하는 명확한 목표입니다.</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs flex items-start gap-4">
-          <span class="text-2xl font-black text-amber-500">01</span>
-          <div>
-            <h4 class="font-bold text-slate-900 mb-1">개발 기본기 확립</h4>
-            <p className="text-sm text-slate-600 leading-relaxed">
-              컴퓨팅 사고력과 Python 기초 문법, 객체지향 프로그래밍 핵심을 탄탄히 다져 완주합니다.
+      <!-- 2. 3가지 VISION & 핵심 기술 스택 -->
+      <section id="vision" class="section section-subtle">
+        <div class="container">
+          <div class="section-header-center" data-reveal>
+            <div class="section-kicker">
+              <span class="kicker-bar" aria-hidden="true"></span>
+              3가지 VISION
+            </div>
+            <h2 class="section-title">
+              AI 기반 SW 개발 분야, <span class="highlight-underline">왜 중요한가</span>
+            </h2>
+            <p class="section-subtitle">
+              현업이 요구하는 생성형 AI · RAG · 클라우드 실전 역량에 집중합니다
             </p>
           </div>
-        </div>
 
-        <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs flex items-start gap-4">
-          <span class="text-2xl font-black text-amber-500">02</span>
-          <div>
-            <h4 class="font-bold text-slate-900 mb-1">관계형 데이터베이스(RDB) 역량</h4>
-            <p className="text-sm text-slate-600 leading-relaxed">
-              MySQL 설계(ERD), 정규화, 복합 SQL 쿼리를 자유자재로 다루는 실무 역량을 배양합니다.
+          <div class="vision-grid">
+            <article class="vision-card" data-reveal>
+              <div class="vision-num tabular-nums">01</div>
+              <h3 class="vision-title">AI 활용 산업의 폭발적 확산</h3>
+              <p class="vision-desc">텍스트·음성 기반 AI 기술이 전 산업군에 적용되는 시대</p>
+            </article>
+
+            <article class="vision-card" data-reveal data-reveal-delay="1">
+              <div class="vision-num tabular-nums">02</div>
+              <h3 class="vision-title">RAG 기반 정보 신뢰도 향상</h3>
+              <p class="vision-desc">생성형 AI에 정확한 검색을 더하는 핵심 기술, RAG</p>
+            </article>
+
+            <article class="vision-card" data-reveal data-reveal-delay="2">
+              <div class="vision-num tabular-nums">03</div>
+              <h3 class="vision-title">클라우드로 연결되는 실무 개발</h3>
+              <p class="vision-desc">기업은 클라우드에서 운영 가능한 AI 실전 인재를 원함</p>
+            </article>
+          </div>
+
+          <div class="target-career-grid">
+            <div class="target-career-box" data-reveal>
+              <h3 class="target-career-label">
+                <span class="kicker-bar" aria-hidden="true"></span>
+                추천 훈련대상
+              </h3>
+              <ul class="target-career-list">
+                <li>
+                  <span class="target-career-bullet" aria-hidden="true"></span>
+                  생성형 AI 및 RAG 구조에 관심 있는 개발자
+                </li>
+                <li>
+                  <span class="target-career-bullet" aria-hidden="true"></span>
+                  데이터 기반 SW 개발자로 취업 희망자
+                </li>
+                <li>
+                  <span class="target-career-bullet" aria-hidden="true"></span>
+                  클라우드 기반 AI 배포 실무자
+                </li>
+                <li>
+                  <span class="target-career-bullet" aria-hidden="true"></span>
+                  음성 인식(STT), 텍스트 요약 등 최신 기술 학습 희망자
+                </li>
+              </ul>
+            </div>
+
+            <div class="target-career-box" data-reveal data-reveal-delay="1">
+              <h3 class="target-career-label">
+                <span class="kicker-bar" aria-hidden="true"></span>
+                수료 후 취업분야
+              </h3>
+              <ul class="target-career-list">
+                <li>
+                  <span class="target-career-bullet" aria-hidden="true"></span>
+                  AI 데이터 응용 개발사
+                </li>
+                <li>
+                  <span class="target-career-bullet" aria-hidden="true"></span>
+                  음성인식·챗봇 기업
+                </li>
+                <li>
+                  <span class="target-career-bullet" aria-hidden="true"></span>
+                  디지털 헬스케어 기업 등
+                </li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 2.5 CORE TECH STACK -->
+      <section id="tech-stack" class="section">
+        <div class="container">
+          <div class="section-header-center" data-reveal>
+            <div class="section-kicker">CORE TECH STACK</div>
+            <h2 class="section-title">실무에 즉시 적용 가능한 핵심 기술 스택</h2>
+            <p class="section-subtitle">
+              프론트엔드부터 백엔드, RDB, 최신 생성형 AI RAG 파이프라인까지 유기적으로 체득합니다.
             </p>
           </div>
-        </div>
 
-        <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs flex items-start gap-4">
-          <span class="text-2xl font-black text-amber-500">03</span>
-          <div>
-            <h4 class="font-bold text-slate-900 mb-1">현업 표준 개발 환경 경험</h4>
-            <p className="text-sm text-slate-600 leading-relaxed">
-              Git 브랜치 협업 전략, API 서버 구축 및 클라우드 배포 과정을 직접 수행합니다.
-            </p>
+          <div class="tech-stack-grid">
+            <article class="tech-stack-card" data-reveal>
+              <div class="tech-badge is-fe">FE</div>
+              <h3 class="tech-card-title">Frontend</h3>
+              <p class="tech-card-sub">현대적인 웹 인터페이스</p>
+              <ul class="tech-card-list">
+                <li>HTML5 / CSS3 / Modern JS</li>
+                <li>React 기반 Single Page App</li>
+                <li>Axios 비동기 데이터 통신</li>
+              </ul>
+            </article>
+
+            <article class="tech-stack-card" data-reveal data-reveal-delay="1">
+              <div class="tech-badge is-be">BE</div>
+              <h3 class="tech-card-title">Backend &amp; RDB</h3>
+              <p class="tech-card-sub">견고한 서버 및 데이터 설계</p>
+              <ul class="tech-card-list">
+                <li>Python &amp; Flask REST API</li>
+                <li>Node.js / Express 서버</li>
+                <li>MySQL 관계형 데이터베이스</li>
+              </ul>
+            </article>
+
+            <article class="tech-stack-card is-highlight" data-reveal data-reveal-delay="2">
+              <div class="tech-badge is-ai">AI</div>
+              <h3 class="tech-card-title">GEN-AI &amp; Data</h3>
+              <p class="tech-card-sub">생성형 AI 실무 응용</p>
+              <ul class="tech-card-list">
+                <li>OpenAI ChatGPT API 연동</li>
+                <li>LangChain &amp; LlamaIndex RAG</li>
+                <li>Pinecone 벡터 검색 데이터베이스</li>
+              </ul>
+            </article>
+
+            <article class="tech-stack-card" data-reveal>
+              <div class="tech-badge is-ops">OPS</div>
+              <h3 class="tech-card-title">DevOps &amp; Tools</h3>
+              <p class="tech-card-sub">현업 협업 및 배포 환경</p>
+              <ul class="tech-card-list">
+                <li>Git / GitHub 형상관리</li>
+                <li>클라우드 서버 배포 실습</li>
+                <li>VS Code 가상 개발환경</li>
+              </ul>
+            </article>
           </div>
         </div>
+      </section>
 
-        <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs flex items-start gap-4">
-          <span class="text-2xl font-black text-amber-500">04</span>
-          <div>
-            <h4 class="font-bold text-slate-900 mb-1">생성형 AI 실무 도구 융합</h4>
-            <p className="text-sm text-slate-600 leading-relaxed">
-              OpenAI API, LangChain, Pinecone을 활용해 실제 동작하는 AI 서비스를 완성합니다.
+      <!-- 3. 커리큘럼 (체계적인 6단계 교육과정 + 공식 교과목·시수 아코디언 전체 기본 접힘) -->
+      <section id="curriculum" class="section section-subtle">
+        <div class="container">
+          <div class="section-header-center" data-reveal>
+            <div class="section-kicker">CURRICULUM</div>
+            <h2 class="section-title">체계적인 6단계 교육과정</h2>
+            <p class="section-subtitle">
+              기초부터 프로젝트 포트폴리오까지 순서대로 정복합니다.
             </p>
           </div>
-        </div>
 
-        <div class="md:col-span-2 bg-gradient-to-r from-slate-900 to-slate-800 text-white rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-md">
-          <div class="flex items-center gap-4">
-            <span class="text-3xl font-black text-eduwill">05</span>
+          <div class="curriculum-list stage-accordion-list" id="stageAccordion">
+            <!-- STAGE 01: 기본 펼침 -->
+            <div class="module-card is-open" data-reveal>
+              <button type="button" class="module-trigger" aria-expanded="true">
+                <div class="module-title-wrap">
+                  <span class="stage-badge tabular-nums">STAGE 01</span>
+                  <span class="module-title">프로그래밍 기초 및 개발 환경</span>
+                </div>
+                <svg class="module-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </button>
+              <div class="module-body">
+                <ul class="stage-list">
+                  <li>Python 핵심 문법, 데이터 구조 및 알고리즘 기초</li>
+                  <li>Git/GitHub 형상관리, VS Code 가상환경 셋업</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- STAGE 02: 기본 닫힘 -->
+            <div class="module-card" data-reveal>
+              <button type="button" class="module-trigger" aria-expanded="false">
+                <div class="module-title-wrap">
+                  <span class="stage-badge tabular-nums">STAGE 02</span>
+                  <span class="module-title">프론트엔드 웹 개발</span>
+                </div>
+                <svg class="module-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </button>
+              <div class="module-body">
+                <ul class="stage-list">
+                  <li>HTML5 / CSS3 / Modern JavaScript 반응형 웹 설계</li>
+                  <li>React 기반 Single Page Application(SPA) 및 Axios 비동기 통신</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- STAGE 03: 기본 닫힘 -->
+            <div class="module-card" data-reveal>
+              <button type="button" class="module-trigger" aria-expanded="false">
+                <div class="module-title-wrap">
+                  <span class="stage-badge tabular-nums">STAGE 03</span>
+                  <span class="module-title">백엔드 &amp; RDB 데이터베이스</span>
+                </div>
+                <svg class="module-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </button>
+              <div class="module-body">
+                <ul class="stage-list">
+                  <li>MySQL 데이터베이스 모델링, 테이블 정규화 및 심화 SQL 작성</li>
+                  <li>Flask / Node.js 기반 RESTful API 구축 및 JWT 인증 구현</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- CORE AI: 기본 닫힘 -->
+            <div class="module-card is-highlight" data-reveal>
+              <button type="button" class="module-trigger" aria-expanded="false">
+                <div class="module-title-wrap">
+                  <span class="stage-badge">CORE AI</span>
+                  <span class="module-title">생성형 AI 실무 응용</span>
+                </div>
+                <svg class="module-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </button>
+              <div class="module-body">
+                <ul class="stage-list">
+                  <li>OpenAI API 연동 챗봇 및 인텔리전트 서비스 구축</li>
+                  <li>LangChain, LlamaIndex 기반 프롬프트 엔지니어링</li>
+                  <li>Pinecone 벡터DB 연동을 통한 RAG(검색 증강 생성) 시스템 실습</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- STAGE 05: 기본 닫힘 -->
+            <div class="module-card" data-reveal>
+              <button type="button" class="module-trigger" aria-expanded="false">
+                <div class="module-title-wrap">
+                  <span class="stage-badge tabular-nums">STAGE 05</span>
+                  <span class="module-title">실무 프로젝트 &amp; 포트폴리오</span>
+                </div>
+                <svg class="module-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </button>
+              <div class="module-body">
+                <ul class="stage-list">
+                  <li>기업 과제 기반 팀 프로젝트 수행 (기획 - 설계 - 개발 - 클라우드 배포)</li>
+                  <li>Notion 기술 문서화, 시연 발표 및 GitHub 포트폴리오 완성</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- STAGE 06: 기본 닫힘 -->
+            <div class="module-card" data-reveal>
+              <button type="button" class="module-trigger" aria-expanded="false">
+                <div class="module-title-wrap">
+                  <span class="stage-badge tabular-nums">STAGE 06</span>
+                  <span class="module-title">취업 역량 강화 및 매칭</span>
+                </div>
+                <svg class="module-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </button>
+              <div class="module-body">
+                <ul class="stage-list">
+                  <li>코딩 테스트 대비 알고리즘 및 CS 기본기 코칭</li>
+                  <li>1:1 맞춤 이력서/포트폴리오 첨삭, 실전 모의면접, 우수 기업 매칭</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="curriculum-official-head" data-reveal>
+            <h3 class="curriculum-official-title tabular-nums">
+              세부 교과목 및 시수 (총 960시간)
+            </h3>
+          </div>
+
+          <div class="curriculum-list" id="curriculumAccordion">
+            <!-- 1번: 정규교과 (기본 닫힘 - 큰제목만 노출) -->
+            <div class="module-card" data-reveal>
+              <button type="button" class="module-trigger" aria-expanded="false">
+                <div class="module-title-wrap">
+                  <span class="module-num tabular-nums">1</span>
+                  <span class="module-title">정규교과 (12개 교과목 · 이론 184시간 / 실기 430시간)</span>
+                  <span class="module-hours tabular-nums">614H</span>
+                </div>
+                <svg class="module-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </button>
+              <div class="module-body">
+                <div class="curriculum-table-wrap">
+                  <table class="curriculum-table">
+                    <thead>
+                      <tr>
+                        <th>구분</th>
+                        <th>교과목명</th>
+                        <th style="text-align: right;">이론</th>
+                        <th style="text-align: right;">실기</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td class="curriculum-cat">정규교과</td>
+                        <td>
+                          <div class="curriculum-subj-name">프로그래밍 기초 및 버전 관리</div>
+                        </td>
+                        <td class="curriculum-num-cell tabular-nums">20</td>
+                        <td class="curriculum-num-cell tabular-nums">84</td>
+                      </tr>
+                      <tr>
+                        <td class="curriculum-cat">정규교과</td>
+                        <td>
+                          <div class="curriculum-subj-name">클라우드 기초 및 인프라 구축</div>
+                        </td>
+                        <td class="curriculum-num-cell tabular-nums">10</td>
+                        <td class="curriculum-num-cell tabular-nums">30</td>
+                      </tr>
+                      <tr>
+                        <td class="curriculum-cat">정규교과</td>
+                        <td>
+                          <div class="curriculum-subj-name">웹 서비스 및 API 개발</div>
+                        </td>
+                        <td class="curriculum-num-cell tabular-nums">20</td>
+                        <td class="curriculum-num-cell tabular-nums">50</td>
+                      </tr>
+                      <tr>
+                        <td class="curriculum-cat">정규교과</td>
+                        <td>
+                          <div class="curriculum-subj-name">데이터 베이스 및 클라우드 데이터 관리</div>
+                        </td>
+                        <td class="curriculum-num-cell tabular-nums">10</td>
+                        <td class="curriculum-num-cell tabular-nums">30</td>
+                      </tr>
+                      <tr>
+                        <td class="curriculum-cat">정규교과</td>
+                        <td>
+                          <div class="curriculum-subj-name">OCR 기반 문서 데이터 분석</div>
+                        </td>
+                        <td class="curriculum-num-cell tabular-nums">10</td>
+                        <td class="curriculum-num-cell tabular-nums">30</td>
+                      </tr>
+                      <tr>
+                        <td class="curriculum-cat">정규교과</td>
+                        <td>
+                          <div class="curriculum-subj-name">음성 AI 및 음성 데이터 처리</div>
+                        </td>
+                        <td class="curriculum-num-cell tabular-nums">20</td>
+                        <td class="curriculum-num-cell tabular-nums">60</td>
+                      </tr>
+                      <tr>
+                        <td class="curriculum-cat">정규교과</td>
+                        <td>
+                          <div class="curriculum-subj-name">자연어 처리(NLP) 및 RAG 검색</div>
+                        </td>
+                        <td class="curriculum-num-cell tabular-nums">20</td>
+                        <td class="curriculum-num-cell tabular-nums">40</td>
+                      </tr>
+                      <tr>
+                        <td class="curriculum-cat">정규교과</td>
+                        <td>
+                          <div class="curriculum-subj-name">클라우드 기반 AI 모델 서빙</div>
+                        </td>
+                        <td class="curriculum-num-cell tabular-nums">20</td>
+                        <td class="curriculum-num-cell tabular-nums">40</td>
+                      </tr>
+                      <tr>
+                        <td class="curriculum-cat">정규교과</td>
+                        <td>
+                          <div class="curriculum-subj-name">MLOps 및 AI 모델 운영 자동화</div>
+                        </td>
+                        <td class="curriculum-num-cell tabular-nums">15</td>
+                        <td class="curriculum-num-cell tabular-nums">25</td>
+                      </tr>
+                      <tr>
+                        <td class="curriculum-cat">정규교과</td>
+                        <td>
+                          <div class="curriculum-subj-name">실시간 데이터 스트리밍 및 분석</div>
+                        </td>
+                        <td class="curriculum-num-cell tabular-nums">5</td>
+                        <td class="curriculum-num-cell tabular-nums">19</td>
+                      </tr>
+                      <tr>
+                        <td class="curriculum-cat">정규교과</td>
+                        <td>
+                          <div class="curriculum-subj-name">AI 기반 UX 및 서비스 설계</div>
+                        </td>
+                        <td class="curriculum-num-cell tabular-nums">10</td>
+                        <td class="curriculum-num-cell tabular-nums">22</td>
+                      </tr>
+                      <tr>
+                        <td class="curriculum-cat">정규교과</td>
+                        <td>
+                          <div class="curriculum-subj-name">참여기업 중심의 AI 응용 사례 분석</div>
+                        </td>
+                        <td class="curriculum-num-cell tabular-nums">24</td>
+                        <td class="curriculum-num-cell curriculum-num-muted tabular-nums">-</td>
+                      </tr>
+                      <tr class="curriculum-subtotal-row">
+                        <td colspan="2">정규교과 소계 (총 614시간)</td>
+                        <td class="curriculum-num-cell tabular-nums">184</td>
+                        <td class="curriculum-num-cell tabular-nums">430</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2번: 프로젝트 (기본 닫힘 - 제목만 노출) -->
+            <div class="module-card" data-reveal>
+              <button type="button" class="module-trigger" aria-expanded="false">
+                <div class="module-title-wrap">
+                  <span class="module-num tabular-nums">2</span>
+                  <span class="module-title">프로젝트 (1차 · 2차)</span>
+                  <span class="module-hours tabular-nums">320H</span>
+                </div>
+                <svg class="module-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </button>
+              <div class="module-body">
+                <div class="curriculum-table-wrap">
+                  <table class="curriculum-table">
+                    <thead>
+                      <tr>
+                        <th>구분</th>
+                        <th>교과목명</th>
+                        <th style="text-align: right;">이론</th>
+                        <th style="text-align: right;">실기</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td class="curriculum-cat">프로젝트</td>
+                        <td>
+                          <div class="curriculum-subj-name">1차</div>
+                        </td>
+                        <td class="curriculum-num-cell curriculum-num-muted tabular-nums">-</td>
+                        <td class="curriculum-num-cell tabular-nums">120</td>
+                      </tr>
+                      <tr>
+                        <td class="curriculum-cat">프로젝트</td>
+                        <td>
+                          <div class="curriculum-subj-name">2차</div>
+                        </td>
+                        <td class="curriculum-num-cell tabular-nums">6</td>
+                        <td class="curriculum-num-cell tabular-nums">194</td>
+                      </tr>
+                      <tr class="curriculum-subtotal-row">
+                        <td colspan="2">프로젝트 소계 (총 320시간)</td>
+                        <td class="curriculum-num-cell tabular-nums">6</td>
+                        <td class="curriculum-num-cell tabular-nums">314</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3번: 재량교과 (기본 닫힘 - 제목만 노출) -->
+            <div class="module-card" data-reveal>
+              <button type="button" class="module-trigger" aria-expanded="false">
+                <div class="module-title-wrap">
+                  <span class="module-num tabular-nums">3</span>
+                  <span class="module-title">재량교과</span>
+                  <span class="module-hours tabular-nums">26H</span>
+                </div>
+                <svg class="module-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </button>
+              <div class="module-body">
+                <div class="curriculum-table-wrap">
+                  <table class="curriculum-table">
+                    <thead>
+                      <tr>
+                        <th>구분</th>
+                        <th>교과목명</th>
+                        <th style="text-align: right;">시간</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td class="curriculum-cat">재량교과</td>
+                        <td>
+                          <div class="curriculum-subj-name">재량교과</div>
+                        </td>
+                        <td class="curriculum-num-cell tabular-nums">26</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. 수강생 후기 -->
+      <section id="reviews" class="section">
+        <div class="container">
+          <div class="section-header-center" data-reveal>
+            <div class="section-kicker">
+              <span class="kicker-bar" aria-hidden="true"></span>
+              수료생 후기
+            </div>
+            <h2 class="section-title">수강생들이 직접 전하는 변화</h2>
+          </div>
+
+          <div class="reviews-grid">
+            <article class="review-card" data-reveal>
+              <div>
+                <div class="review-seq tabular-nums">01</div>
+                <h3 class="review-headline">"이제는 필수가 된 AI, 비전공자도 도전 가능"</h3>
+                <p class="review-quote">
+                  인문계 전공자라 코딩이 낯설었지만 음성 인식·텍스트 요약 프로젝트를 직접 만들며
+                  자신감을 얻었고, 실무 포트폴리오까지 완성할 수 있었습니다.
+                </p>
+              </div>
+              <div class="review-author">문O진님 <span>(25세)</span></div>
+            </article>
+
+            <article class="review-card" data-reveal data-reveal-delay="1">
+              <div>
+                <div class="review-seq tabular-nums">02</div>
+                <h3 class="review-headline">"대세인 AI로 커리어 전환에 성공"</h3>
+                <p class="review-quote">
+                  코딩은 처음이었지만 강사님 피드백과 실습 위주 수업 덕분에 음성 기반 검색 시스템을
+                  직접 만들어보며 AI 커리어에 대한 확신을 얻었습니다.
+                </p>
+              </div>
+              <div class="review-author">이O현님 <span>(31세)</span></div>
+            </article>
+
+            <article class="review-card" data-reveal data-reveal-delay="2">
+              <div>
+                <div class="review-seq tabular-nums">03</div>
+                <h3 class="review-headline">"취준생도 AI기업 취업준비!"</h3>
+                <p class="review-quote">
+                  단순 모델 공부가 아니라 RAG 실무 시스템을 만들고 API 연동까지 경험해 기업
+                  포트폴리오로 자신 있게 제출했습니다.
+                </p>
+              </div>
+              <div class="review-author">박O진님 <span>(27세)</span></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. 에듀윌 취업 연계 PROCESS -->
+      <section id="career" class="section section-subtle">
+        <div class="container">
+          <div class="section-header-center" data-reveal>
+            <div class="section-kicker">EMPLOYMENT PROCESS</div>
+            <h2 class="section-title">에듀윌 취업 연계 PROCESS</h2>
+            <p class="section-subtitle">
+              수료부터 실전 취업까지 에듀윌 취업지원센터가 동행합니다.
+            </p>
+          </div>
+
+          <div class="process-grid">
+            <article class="process-card" data-reveal>
+              <div class="process-circle tabular-nums">01</div>
+              <h3 class="process-title">취업지원 컨설팅</h3>
+            </article>
+            <article class="process-card" data-reveal data-reveal-delay="1">
+              <div class="process-circle tabular-nums">02</div>
+              <h3 class="process-title">이력서·자소서 코칭</h3>
+            </article>
+            <article class="process-card" data-reveal data-reveal-delay="2">
+              <div class="process-circle tabular-nums">03</div>
+              <h3 class="process-title">모의면접 훈련</h3>
+            </article>
+            <article class="process-card" data-reveal>
+              <div class="process-circle tabular-nums">04</div>
+              <h3 class="process-title">연계기업 매칭</h3>
+            </article>
+            <article class="process-card is-final" data-reveal data-reveal-delay="1">
+              <div class="process-circle tabular-nums">05</div>
+              <h3 class="process-title">성공적인 취업!</h3>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA Banner -->
+      <section class="cta-section" aria-label="과정지원하기 안내">
+        <div class="container">
+          <div class="cta-box" data-reveal>
             <div>
-              <h4 class="font-extrabold text-lg text-white mb-1">기업 과제 기반 실전 포트폴리오</h4>
-              <p class="text-sm text-slate-300">
-                실제 기업 프로젝트를 수행하여 서류 전형과 기술 면접에서 강력한 경쟁력을 입증합니다.
+              <h2 class="cta-title">
+                국비지원으로<br />
+                GEN-AI RAG 응용SW 개발자 과정을 시작하세요
+              </h2>
+              <p class="cta-desc">
+                내일배움카드·교육일정·취업상담까지 네이버 폼으로 간편하게 신청할 수 있습니다.
               </p>
             </div>
+            <a
+              href="https://naver.me/5qLaGB0M"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-dark-cta"
+            >
+              과정지원하기 ↗
+            </a>
           </div>
-          <a
-            href="https://naver.me/5qLaGB0M"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="shrink-0 px-6 py-3 rounded-xl bg-eduwill text-slate-950 font-bold text-sm hover:bg-amber-400 transition-colors"
-          >
-            선발 지원하기
-          </a>
         </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <img
+          src="https://postfiles.pstatic.net/MjAyNjExMThfMjU2/MDAxNzk0OTg5MDgwMjU5.8N_1vUtsssf0qwHFAHd3ia_-FJGu0E77AuYafesKitEg.XZuUTvFbqwsmEx7PtYiewMtrAwJxAb_4pD1M5FwCUaIg.PNG/%EC%97%90%EB%93%80%EC%9C%8C_%EA%B5%AD%EB%B9%84%EA%B5%90%EC%9C%A1%EC%9B%90_%EB%A1%9C%EA%B3%A0.png?type=w773"
+          alt="에듀윌 국비교육원 로고"
+          width="168"
+          height="42"
+          class="footer-logo-img"
+          referrerpolicy="no-referrer"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';"
+        />
+        <span style="display:none; font-weight:800; font-size:19px; color:#111827; margin-bottom:12px;">
+          에듀윌 국비교육원
+        </span>
+        <div class="footer-info">
+          <div class="footer-info-centers">
+            구로센터: 서울 구로구 디지털로32길 79, 조영빌딩 5층<br />
+            부평센터: 경기도 성남시 중원구 성남대로 1129, 하나빌딩 6층&amp;7층<br />
+            성남센터: 인천 부평구 경원대로 1366 상록스테이션타워 5층
+          </div>
+          사업자등록번호 : 119-81-54852 | 법인등록번호 : 110111-2450031<br />
+          통신판매업신고번호 : 구로 제 2008-00077호<br />
+          원격평생교육시설신고 제 207호 | 홈페이지운영담당자: 이진영
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bottom Fixed Floating CTA Bar -->
+    <div class="floating-cta-bar" role="region" aria-label="과정지원하기 바로가기">
+      <div class="container floating-cta-inner">
+        <div class="floating-cta-info">
+          <div class="floating-cta-title">
+            에듀윌 국비교육원 · GEN-AI RAG 문자(음성)데이터 응용SW 개발자
+          </div>
+          <div class="floating-cta-meta tabular-nums">
+            26. 12. 28(월) 개강 · 9,113,280원 (국비지원) · 총 960시간
+          </div>
+        </div>
+        <a
+          href="https://naver.me/5qLaGB0M"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="floating-cta-btn"
+        >
+          과정지원하기 →
+        </a>
       </div>
     </div>
-  </section>
 
-  <!-- 7. CURRICULUM -->
-  <section id="curriculum" class="py-20 bg-slate-100/70 border-y border-slate-200/80">
-    <div class="reveal-section max-w-5xl mx-auto px-4 sm:px-6">
-      <div class="text-center mb-14">
-        <span class="text-xs font-bold uppercase tracking-widest text-amber-600 block mb-2">Curriculum</span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">체계적인 6단계 교육과정</h2>
-        <p class="text-slate-600 mt-2 text-sm sm:text-base">기초부터 프로젝트 포트폴리오까지 순서대로 정복합니다.</p>
-      </div>
-
-      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden divide-y divide-slate-100">
-        <div class="p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-slate-50 transition-colors">
-          <div class="md:w-1/3">
-            <span class="text-xs font-bold text-amber-600 mb-1 block">STAGE 01</span>
-            <h4 class="font-extrabold text-slate-900 text-base">프로그래밍 기초 및 개발 환경</h4>
-          </div>
-          <div class="md:w-2/3 text-sm text-slate-600 font-medium">
-            • Python 핵심 문법, 데이터 구조 및 알고리즘 기초<br/>
-            • Git/GitHub 형상관리, VS Code 가상환경 셋업
-          </div>
-        </div>
-
-        <div class="p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-slate-50 transition-colors">
-          <div class="md:w-1/3">
-            <span class="text-xs font-bold text-amber-600 mb-1 block">STAGE 02</span>
-            <h4 class="font-extrabold text-slate-900 text-base">프론트엔드 웹 개발</h4>
-          </div>
-          <div class="md:w-2/3 text-sm text-slate-600 font-medium">
-            • HTML5 / CSS3 / Modern JavaScript 반응형 웹 설계<br/>
-            • React 기반 Single Page Application(SPA) 및 Axios 비동기 통신
-          </div>
-        </div>
-
-        <div class="p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-slate-50 transition-colors">
-          <div class="md:w-1/3">
-            <span class="text-xs font-bold text-amber-600 mb-1 block">STAGE 03</span>
-            <h4 class="font-extrabold text-slate-900 text-base">백엔드 & RDB 데이터베이스</h4>
-          </div>
-          <div class="md:w-2/3 text-sm text-slate-600 font-medium">
-            • MySQL 데이터베이스 모델링, 테이블 정규화 및 심화 SQL 작성<br/>
-            • Flask / Node.js 기반 RESTful API 구축 및 JWT 인증 구현
-          </div>
-        </div>
-
-        <div class="p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 bg-amber-50/50 hover:bg-amber-50 transition-colors border-l-4 border-amber-400">
-          <div class="md:w-1/3">
-            <span class="inline-block px-2 py-0.5 rounded bg-slate-900 text-eduwill text-[11px] font-bold mb-1">
-              CORE AI
-            </span>
-            <h4 class="font-extrabold text-slate-950 text-base">생성형 AI 실무 응용</h4>
-          </div>
-          <div class="md:w-2/3 text-sm text-slate-800 font-semibold">
-            • OpenAI API 연동 챗봇 및 인텔리전트 서비스 구축<br/>
-            • LangChain, LlamaIndex 기반 프롬프트 엔지니어링<br/>
-            • Pinecone 벡터DB 연동을 통한 RAG(검색 증강 생성) 시스템 실습
-          </div>
-        </div>
-
-        <div class="p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-slate-50 transition-colors">
-          <div class="md:w-1/3">
-            <span class="text-xs font-bold text-amber-600 mb-1 block">STAGE 05</span>
-            <h4 class="font-extrabold text-slate-900 text-base">실무 프로젝트 & 포트폴리오</h4>
-          </div>
-          <div class="md:w-2/3 text-sm text-slate-600 font-medium">
-            • 기업 과제 기반 팀 프로젝트 수행 (기획 - 설계 - 개발 - 클라우드 배포)<br/>
-            • Notion 기술 문서화, 시연 발표 및 GitHub 포트폴리오 완성
-          </div>
-        </div>
-
-        <div class="p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-slate-50 transition-colors">
-          <div class="md:w-1/3">
-            <span class="text-xs font-bold text-amber-600 mb-1 block">STAGE 06</span>
-            <h4 class="font-extrabold text-slate-900 text-base">취업 역량 강화 및 매칭</h4>
-          </div>
-          <div class="md:w-2/3 text-sm text-slate-600 font-medium">
-            • 코딩 테스트 대비 알고리즘 및 CS 기본기 코칭<br/>
-            • 1:1 맞춤 이력서/포트폴리오 첨삭, 실전 모의면접, 우수 기업 매칭
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 8. PROCESS (에듀윌 취업 연계 프로세스: 요청하신 5개 부가 설명 텍스트 완벽 삭제) -->
-  <section id="process" class="py-20 max-w-5xl mx-auto px-4 sm:px-6">
-    <div class="reveal-section">
-      <div class="text-center mb-14">
-        <span class="text-xs font-bold uppercase tracking-widest text-amber-600 block mb-2">Employment Process</span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">에듀윌 취업 연계 PROCESS</h2>
-        <p class="text-slate-600 mt-2 text-sm sm:text-base">수료부터 실전 취업까지 에듀윌 취업지원센터가 동행합니다.</p>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
-        <!-- 01 취업지원 컨설팅 -->
-        <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs text-center flex flex-col items-center justify-center hover:border-amber-300 transition-colors">
-          <span class="w-10 h-10 rounded-full bg-slate-100 text-slate-800 font-black text-sm flex items-center justify-center mb-3">01</span>
-          <h5 class="font-extrabold text-slate-900 text-base">취업지원 컨설팅</h5>
-        </div>
-
-        <!-- 02 이력서·자소서 코칭 -->
-        <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs text-center flex flex-col items-center justify-center hover:border-amber-300 transition-colors">
-          <span class="w-10 h-10 rounded-full bg-slate-100 text-slate-800 font-black text-sm flex items-center justify-center mb-3">02</span>
-          <h5 class="font-extrabold text-slate-900 text-base">이력서·자소서 코칭</h5>
-        </div>
-
-        <!-- 03 모의면접 훈련 -->
-        <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs text-center flex flex-col items-center justify-center hover:border-amber-300 transition-colors">
-          <span class="w-10 h-10 rounded-full bg-slate-100 text-slate-800 font-black text-sm flex items-center justify-center mb-3">03</span>
-          <h5 class="font-extrabold text-slate-900 text-base">모의면접 훈련</h5>
-        </div>
-
-        <!-- 04 연계기업 매칭 -->
-        <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs text-center flex flex-col items-center justify-center hover:border-amber-300 transition-colors">
-          <span class="w-10 h-10 rounded-full bg-slate-100 text-slate-800 font-black text-sm flex items-center justify-center mb-3">04</span>
-          <h5 class="font-extrabold text-slate-900 text-base">연계기업 매칭</h5>
-        </div>
-
-        <!-- 05 성공적인 취업! -->
-        <div class="bg-eduwill p-6 rounded-2xl border border-yellow-300 shadow-sm text-center flex flex-col items-center justify-center">
-          <span class="w-10 h-10 rounded-full bg-slate-950 text-amber-300 font-black text-sm flex items-center justify-center mb-3">05</span>
-          <h5 class="font-black text-slate-950 text-base">성공적인 취업!</h5>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 9. 하단 최종 CTA 배너 섹션 -->
-  <section class="py-20 bg-gradient-to-b from-slate-900 to-slate-950 text-white">
-    <div class="reveal-section max-w-4xl mx-auto px-4 sm:px-6 text-center">
-      <span class="inline-block text-xs font-bold text-amber-400 tracking-wider uppercase mb-3">
-        Recruitment Open
-      </span>
-      <h2 class="text-2xl sm:text-4xl font-black mb-4 tracking-tight">
-        지금, 생성형 AI 시대의 주인공이 되세요
-      </h2>
-      <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto mb-8 font-medium leading-relaxed">
-        국비지원 혜택과 20명 소수정예 집중 케어!<br/>
-        간단한 신청으로 입학 및 자격 확인 상담을 즉시 도와드립니다.
-      </p>
-
-      <a
-        href="https://naver.me/5qLaGB0M"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="inline-flex items-center gap-3 bg-eduwill hover:bg-amber-400 text-slate-950 font-black text-base sm:text-lg px-8 py-4 rounded-full shadow-lg hover:shadow-amber-400/20 transition-all transform hover:-translate-y-1 active:translate-y-0"
-      >
-        <span>상담 및 과정 지원하기</span>
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-        </svg>
-      </a>
-    </div>
-  </section>
-
-  <!-- 10. FOOTER -->
-  <footer class="bg-slate-900 border-t border-slate-800 text-slate-400 py-10 text-xs leading-relaxed">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6">
-      <div class="font-bold text-slate-200 text-sm mb-2">에듀윌 국비교육원 성남센터</div>
-      <p class="mb-1">주소 : 경기도 성남시 중원구 성남대로 1129, 하나빌딩 6층 & 7층</p>
-      <p class="mb-4">과정 : (K-DT) RDB 활용 GEN-AI 풀스택 개발자 (정원 20명)</p>
-      <div class="pt-4 border-t border-slate-800 text-slate-500">
-        Copyright ⓒ (주)에듀윌 Corp. All rights reserved.
-      </div>
-    </div>
-  </footer>
-
-  <!-- 우측 하단 지원하기 플로팅 버튼 -->
-  <aside class="fixed bottom-6 right-6 z-50">
-    <a
-      href="https://naver.me/5qLaGB0M"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="animate-float group flex items-center gap-2.5 bg-eduwill hover:bg-amber-400 text-slate-950 font-black px-5 py-3.5 sm:px-6 sm:py-4 rounded-full shadow-2xl shadow-yellow-500/40 border-2 border-white hover:border-yellow-200 transition-all duration-300 transform hover:scale-105 active:scale-95"
-    >
-      <span class="text-base sm:text-lg">✍️</span>
-      <span class="text-sm sm:text-base font-extrabold tracking-tight">지원하기</span>
-      <svg class="w-4 h-4 text-slate-900 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-      </svg>
-    </a>
-  </aside>
-
-  <!-- 스크롤 감지 및 파트별 애니메이션 트리거 스크립트 -->
-  <script>
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-revealed');
+    <script>
+      (function () {
+        // Scroll Reveal
+        const revealEls = document.querySelectorAll('[data-reveal]');
+        if ('IntersectionObserver' in window) {
+          const observer = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-visible');
+                } else {
+                  entry.target.classList.remove('is-visible');
+                }
+              });
+            },
+            { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+          );
+          revealEls.forEach(function (el) {
+            observer.observe(el);
+          });
         } else {
-          entry.target.classList.remove('is-revealed');
+          revealEls.forEach(function (el) {
+            el.classList.add('is-visible');
+          });
         }
-      });
-    }, {
-      threshold: 0.12,
-      rootMargin: '0px 0px -40px 0px'
-    });
 
-    document.querySelectorAll('.reveal-section').forEach((section) => {
-      revealObserver.observe(section);
-    });
-
-    let lastScrollY = window.pageYOffset;
-    const header = document.getElementById('main-header');
-
-    window.addEventListener('scroll', () => {
-      const currentScrollY = window.pageYOffset;
-
-      if (currentScrollY > 80) {
-        if (currentScrollY > lastScrollY + 6) {
-          header.classList.remove('header-visible');
-          header.classList.add('header-hidden');
-        } else if (currentScrollY < lastScrollY - 6) {
-          header.classList.remove('header-hidden');
-          header.classList.add('header-visible');
+        // Mobile Drawer
+        const menuBtn = document.getElementById('mobileMenuToggle');
+        const drawer = document.getElementById('mobileDrawer');
+        if (menuBtn && drawer) {
+          menuBtn.addEventListener('click', function () {
+            const isOpen = drawer.classList.toggle('is-open');
+            menuBtn.setAttribute('aria-expanded', String(isOpen));
+          });
+          drawer.querySelectorAll('a').forEach(function (link) {
+            link.addEventListener('click', function () {
+              drawer.classList.remove('is-open');
+              menuBtn.setAttribute('aria-expanded', 'false');
+            });
+          });
         }
-      } else {
-        header.classList.remove('header-hidden');
-        header.classList.add('header-visible');
-      }
 
-      lastScrollY = currentScrollY <= 0 ? 0 : currentScrollY;
-    }, { passive: true });
-  </script>
-</body>
+        // Curriculum Accordions (#stageAccordion: STAGE 01 open by default; #curriculumAccordion: all collapsed by default)
+        document.querySelectorAll('.curriculum-list .module-card').forEach(function (card) {
+          const trigger = card.querySelector('.module-trigger');
+          if (!trigger) return;
+          trigger.addEventListener('click', function () {
+            const isOpen = card.classList.contains('is-open');
+            card.classList.toggle('is-open', !isOpen);
+            trigger.setAttribute('aria-expanded', String(!isOpen));
+          });
+        });
+      })();
+    </script>
+  </body>
 </html>
